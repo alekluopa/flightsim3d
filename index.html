@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlightSim3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="hud" aria-live="polite">
+        <div class="hud-grid">
+          <div>
+            <span>Airspeed</span>
+            <strong id="airspeed">0</strong>
+          </div>
+          <div>
+            <span>Altitude</span>
+            <strong id="altitude">0</strong>
+          </div>
+          <div>
+            <span>Throttle</span>
+            <strong id="throttle">0%</strong>
+          </div>
+          <div>
+            <span>Heading</span>
+            <strong id="heading">000</strong>
+          </div>
+          <div>
+            <span>Gear</span>
+            <strong id="gear">Down</strong>
+          </div>
+          <div>
+            <span>Rings</span>
+            <strong id="rings">0 / 0</strong>
+          </div>
+        </div>
+      </div>
+      <div id="controls">
+        <span>W/S pitch</span>
+        <span>A/D roll</span>
+        <span>Q/E yaw</span>
+        <span>Shift/Ctrl throttle</span>
+        <span>G gear</span>
+        <span>R reset</span>
+      </div>
+      <svg
+        id="flight-director"
+        viewBox="0 0 1000 620"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
+        <g id="fd-attitude">
+          <g id="fd-ladder"></g>
+        </g>
+        <g id="fd-roll-scale"></g>
+        <g id="fd-fixed">
+          <path d="M452 310 L485 310 M515 310 L548 310 M500 294 L500 326" />
+          <path d="M478 330 L500 342 L522 330" class="fd-soft" />
+        </g>
+        <g id="fd-command">
+          <path d="M500 282 L518 300 L500 318 L482 300 Z" />
+          <path d="M500 270 L500 330 M470 300 L530 300" class="fd-soft" />
+        </g>
+        <g id="fd-speed-tape"></g>
+        <g id="fd-altitude-tape"></g>
+        <text id="fd-pitch-readout" x="500" y="378" text-anchor="middle">P 0</text>
+        <text id="fd-roll-readout" x="500" y="92" text-anchor="middle">R 0</text>
+      </svg>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
